@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>今日の仕事運タロット</title>
+<meta name="claude:search" content="タロットカード1枚で今日の仕事運を占い、美容室オーナー向けに接客・店内管理・集客・経営の中から今日の具体的な行動を提案するワンオラクル占いアプリ。行動チェックで運気ゲージが上がり、励ましのコメントが出る。やさしいパステル調のデザイン。">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<style>
+:root{--b1:#FFF6F0;--b2:#F3ECFA;--tx:#4A3B6B;--sub:#6B5C8A;--cd:#fff;--ac:#7A5BB0;--gd:#E3C98F;--ln:#C9B8E8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--b1:#241743;--b2:#1b1233;--tx:#F3EEFC;--sub:#B9AEDB;--cd:#2e2158;--ac:#9C7FD6;--ln:#5A4690;color-scheme:dark}}
+:root[data-theme="dark"]{--b1:#241743;--b2:#1b1233;--tx:#F3EEFC;--sub:#B9AEDB;--cd:#2e2158;--ac:#9C7FD6;--ln:#5A4690;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100vh;background:linear-gradient(180deg,var(--b1),var(--b2));background-color:var(--b2);color:var(--tx);font-family:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;text-align:center}
+.w{max-width:440px;margin:0 auto;padding:36px 22px 40px;display:flex;flex-direction:column;gap:20px}
+h1{font-size:28px;margin:0;letter-spacing:.04em}
+.sub{color:var(--sub);font-size:14px;margin:6px 0 0}
+.back,.face{width:200px;height:300px;margin:0 auto;box-sizing:border-box;border-radius:20px;border:3px solid var(--gd);background:linear-gradient(160deg,#D9CCF0,#F4D9E4);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;box-shadow:0 12px 28px #6e50a038;font-family:inherit;color:#4A3B6B;cursor:pointer}
+.face{animation:f .7s;cursor:default;width:180px;height:270px}
+.face.r .s{transform:rotate(180deg)}
+.s{font-size:76px}.nm{font-size:18px;font-weight:700}
+.back span{font-size:13px;letter-spacing:.2em}
+@keyframes f{from{transform:rotateY(90deg);opacity:0}to{transform:none;opacity:1}}
+.chips{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+.chips i{font-style:normal;padding:6px 12px;border-radius:16px;background:var(--cd);font-size:12px}
+.box{background:var(--cd);border-radius:16px;padding:14px 16px;text-align:left}
+.box h2{font-size:13px;color:var(--ac);margin:0 0 6px}
+.box p{margin:0;font-size:15px;line-height:1.7}
+label{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.6;margin:8px 0}
+input{width:22px;height:22px;accent-color:#7A5BB0;flex:none}
+.gl{display:flex;justify-content:space-between;font-size:13px;color:var(--sub)}
+.g{height:12px;background:var(--cd);border-radius:6px;overflow:hidden;margin-top:6px}
+.g i{display:block;height:100%;width:0;border-radius:6px;background:linear-gradient(90deg,#C9A8F0,#F2C6D6);transition:width .6s}
+.cm{color:var(--ac);font-size:14px;margin:10px 0 0;min-height:42px}
+.b1,.b2{width:100%;font-family:inherit;font-weight:700;cursor:pointer}
+.b1{height:56px;border:0;border-radius:28px;background:var(--ac);color:#fff;font-size:18px;letter-spacing:.06em}
+.b2{height:46px;border:2px solid var(--ln);border-radius:23px;background:transparent;color:var(--tx);font-size:15px;margin-top:12px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="w">
+<div><h1>今日の仕事運</h1><p class="sub" id="dt"></p></div>
+<div id="draw">
+<button class="back" id="bk" aria-label="カードを引く"><svg width="84" height="84" viewBox="0 0 24 24" fill="none" stroke="#7A5BB0" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><path d="M17 3v3M15.5 4.5h3"/></svg><span>ONE ORACLE</span></button>
+<p class="sub" style="margin:18px 0 10px">今日のフォーカスが、ここから決まります</p>
+<div class="chips"><i>接客・施術</i><i>店内管理</i><i>集客</i><i>経営</i></div>
+</div>
+<div id="res" class="hide" style="display:flex;flex-direction:column;gap:16px">
+<div class="face" id="fc"><div class="s" id="sy"></div><div class="nm" id="nm"></div></div>
+<div class="box"><h2>🌟 今日の現状</h2><p id="ms"></p></div>
+<div class="box"><h2>💼 今日のフォーカス：<span id="ct"></span></h2><p id="tk"></p></div>
+<div class="box"><h2>✅ 今日の行動（できたらチェック）</h2>
+<label><input type="checkbox"><span id="a1"></span></label>
+<label><input type="checkbox"><span id="a2"></span></label>
+<label><input type="checkbox"><span>1日の終わりに、今日頑張った自分を一言ほめる</span></label>
+</div>
+</div>
+<div>
+<div class="gl"><span>運気・やる気ゲージ <b id="pc">0%</b></span><span>行動するほど UP</span></div>
+<div class="g"><i id="gb"></i></div>
+<p class="cm" id="cm">行動するたびに運気がアップします✨</p>
+<button class="b1" id="b1">カードを引く</button>
+<button class="b2" id="b2">これまでの記録を見る</button>
+<div class="box hide" id="hs" style="margin-top:14px"></div>
+</div>
+</div>
+<script>
+var C=["接客＆施術","店内管理","集客","経営"];
+var RT=["今日は技術より「聴くこと」を優先。お客様の話を最後まで丁寧に聴く","在庫と備品のリストを作るだけでOK。無理に片付けず現状把握から","投稿は無理せず、ネタのメモを3つ書き留めるだけでOK","大きな決断は先送り。数字を眺めるだけの日にする"];
+var S=[
+["愚者","🃏","新しい挑戦に吉。軽やかな一歩が運を開く日","準備不足に注意。慌てず足元を確認して",3,"これからのお店の理想を、5分だけ自由にメモする"],
+["魔術師","✨","才能と技術が冴える日。発信力もアップ","アピール下手に注意。自信を持って",2,"新作スタイルを1枚撮ってInstagramに投稿する"],
+["女教皇","🌙","直感が冴える静かな日。観察力が武器になる","考えすぎ注意。お客様の本音を見落とさないで",0,"お客様の話をいつもより深く聴き、本音の悩みを引き出す"],
+["女帝","🌹","豊かさと癒しの運気。心地よさが満ちる日","甘やかしすぎ注意。メリハリを大切に",0,"ヘッドスパをいつもより丁寧に。癒しの時間を届ける"],
+["皇帝","👑","計画力と安定感◎。リーダーとして頼れる日","頑固になりがち。柔軟な視点を忘れずに",3,"今月の売上を確認し、目標との差を把握する"],
+["教皇","📿","基本に立ち返ると運気UP。信頼が積み上がる日","型にとらわれすぎ注意。新しい風も取り入れて",0,"カットの基本を丁寧に。ベースの精度にこだわる"],
+["恋人","💞","お客様との相性◎。心が通じ合う接客ができる日","迷いがち。選択はシンプルに",0,"会話を楽しみながら、心を込めた似合わせ提案をする"],
+["戦車","🏇","勢いに乗れる日。一気に進めると結果が出る","空回り注意。スピードより方向確認を",2,"ブログ記事を1本、一気に書き上げる"],
+["力","🦁","優しい自信がみなぎる日。苦手も乗り越えられる","自信が揺らぎ気味。小さな成功を積み重ねて",0,"苦手意識のあるメニューに、落ち着いて挑戦してみる"],
+["隠者","🏮","一人の時間で答えが見える日。内省に最適","孤立注意。信頼できる人に相談を",3,"静かな時間に経営分析。数字と向き合う"],
+["運命の輪","🎡","流れが変わるチャンスの日。波に乗って","タイミング待ちの日。焦らず流れを観察",2,"流行のキーワードを調べ、投稿ネタを3つ出す"],
+["正義","⚖️","公平でバランスの取れた日。整えるほど運が上がる","バランスが乱れ気味。優先順位を見直して",3,"経理の入力と帳簿を整える"],
+["吊るされた男","🙃","視点を変えると突破口が。見方を変える日","報われない感覚に注意。休息も仕事のうち",3,"お店の強みを「お客様目線」で5つ書き出す"],
+["死神","🦋","手放して新しく生まれ変わる日。整理が開運に","変化への抵抗感。小さな整理から始めよう",1,"不要な備品や古い在庫を、思い切って手放す"],
+["節制","🍵","調和と丁寧さの日。ほどよいバランスが吉","やり過ぎ・不足に注意。適量を意識して",1,"材料の在庫を確認し、バランスよく発注する"],
+["悪魔","🔗","魅力が高まる日。ただし他人との比較は禁物","SNSの数字に縛られ気味。自分軸を取り戻して",2,"他人と比べず、自分らしい世界観の画像を選ぶ"],
+["塔","⚡","予想外の出来事に注意。備えが運を守る","トラブルの芽に早めに気づける日",1,"備品の不具合をチェックし、早めに修理を手配する"],
+["星","⭐","希望と癒しの日。未来に向けた発信が輝く","自信を失いがち。小さな光を見つけて",2,"未来のお客様に向けて、キャプションを丁寧に書く"],
+["月","🌕","不安が揺らぐ日。冷静さを保てば大丈夫","霧が晴れる兆し。不安は書き出すと軽くなる",3,"不安を紙に書き出し、お店の課題を整理する"],
+["太陽","☀️","最高の運気！笑顔が最大の武器になる日","元気が空回りしがち。周りへの気配りを",0,"今日一番の笑顔でお客様をお迎えする"],
+["審判","🎺","復活とお知らせの日。過去の努力が実を結ぶ","後悔を引きずりがち。過去は学びに変えて",3,"過去の施術や売上を振り返り、リピート客に連絡する"],
+["世界","🌍","完成と達成の日。一日を丁寧に締めくくって","あと一歩で完成。最後の仕上げを大切に",1,"お店全体を磨き、整理整頓で一日を完成させる"]];
+var STEP=["施術前に深呼吸して「今日もいい仕事をする」と声に出す","作業前に3分だけ、スタッフ・自分のための身の回りを整える","スマホのメモに、今日の投稿アイデアを1行だけ書く","今日の数字を1つだけ確認してみる"];
+var CM=["素晴らしい！その一歩が運気の流れを変えています✨","行動できた自分、最高です。やる気がどんどん湧いてきますね🔥","小さな積み重ねが、お店の未来をつくります🌟","いいリズム！今日のあなたはツイています🍀","お客様にもその前向きなエネルギーが伝わりますよ💖"];
+
+function d(){var n=new Date();return n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2)}
+var T=d(),H={},$=function(i){return document.getElementById(i)},cb=document.querySelectorAll("input");
+try{H=JSON.parse(localStorage.getItem("tarot-hist"))||{}}catch(e){H={}}
+function sv(){try{localStorage.setItem("tarot-hist",JSON.stringify(H))}catch(e){}}
+function pct(e){return Math.min(100,(e.r?35:55)+e.c.filter(Boolean).length*15)}
+function gauge(){var v=H[T]?pct(H[T]):0;$("gb").style.width=v+"%";$("pc").textContent=v+"%"}
+$("dt").textContent=new Date().toLocaleDateString("ja-JP",{month:"long",day:"numeric",weekday:"short"})+"　心を静めて、1枚だけ";
+function show(){var e=H[T],c=S[e.i],r=e.r;
+$("draw").classList.add("hide");$("b1").classList.add("hide");$("res").classList.remove("hide");
+$("fc").className="face"+(r?" r":"");$("sy").textContent=c[1];
+$("nm").textContent=c[0]+(r?"（逆位置）":"（正位置）");
+$("ms").textContent=r?c[3]:c[2];$("ct").textContent=C[c[4]];
+var t=r?RT[c[4]]:c[5];$("tk").textContent=t;$("a1").textContent=t;$("a2").textContent=STEP[c[4]];
+cb.forEach(function(x,k){x.checked=!!e.c[k]});gauge()}
+function draw(){if(H[T])return;H[T]={i:Math.floor(Math.random()*22),r:Math.random()<0.3,c:[false,false,false]};sv();show()}
+cb.forEach(function(x,k){x.onchange=function(){var e=H[T];e.c[k]=x.checked;sv();gauge();
+if(x.checked)$("cm").textContent=e.c.every(Boolean)?"🎉 全部達成！今日の運気は最高潮です。本当にお疲れさまでした！":CM[Math.floor(Math.random()*CM.length)]}});
+$("bk").onclick=draw;$("b1").onclick=draw;
+$("b2").onclick=function(){var b=$("hs"),ks=Object.keys(H).filter(function(k){return k<T}).sort().reverse().slice(0,5);
+if(!b.classList.contains("hide")){b.classList.add("hide");return}
+var h="<h2>📖 これまでの記録</h2>";
+if(!ks.length)h+="<p>まだ記録がありません。今日から積み重ねていきましょう✨</p>";
+ks.forEach(function(k){var e=H[k];h+="<p>"+k.slice(5).replace("-","/")+"　"+S[e.i][0]+(e.r?"（逆）":"")+"　達成"+e.c.filter(Boolean).length+"/3　運気"+pct(e)+"%</p>"});
+b.innerHTML=h;b.classList.remove("hide")};
+if(H[T])show();
+</script>
+</body>
+</html>
